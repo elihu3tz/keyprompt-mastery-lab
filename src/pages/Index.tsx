@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { LearningPath } from '../components/LearningPath';
 import { NavBar } from '../components/NavBar';
@@ -148,7 +147,7 @@ const HomeScreen = ({ cp, streak, onNavigate, completedLessons }: any) => {
   );
 };
 
-// Learn Screen with Winding Path
+// Learn Screen with Simplified Layout
 const LearnScreen = ({ completedLessons, onNavigate }: any) => {
   const handleLessonClick = (lesson: any) => {
     console.log(`Starting lesson ${lesson.id}: ${lesson.title}`);
@@ -157,21 +156,21 @@ const LearnScreen = ({ completedLessons, onNavigate }: any) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-orange-100 pb-24">
-      {/* Info Card */}
-      <div className="px-6 py-6 max-w-2xl mx-auto">
-        <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 mb-8">
-          <div className="flex items-center gap-3 mb-3">
-            <KeyPromptLogoGuide size="sm" />
-            <h3 className="font-bold text-blue-800">Your Learning Journey</h3>
+      {/* Chapter Selection Tabs */}
+      <div className="px-6 py-6">
+        <div className="max-w-2xl mx-auto">
+          <div className="flex gap-2 mb-6">
+            <button className="flex-1 bg-brand-teal text-white py-3 px-6 rounded-full font-bold text-center">
+              Prompt Structure
+            </button>
+            <button className="flex-1 bg-gray-200 text-gray-500 py-3 px-6 rounded-full font-bold text-center">
+              Creativity
+            </button>
           </div>
-          <p className="text-blue-700 text-sm leading-relaxed">
-            Master 17 lessons across 3 chapters. Each lesson teaches specific XML tags for building powerful prompts. 
-            <strong className="block mt-2">Hover over any lesson</strong> to see detailed information!
-          </p>
         </div>
       </div>
 
-      {/* Winding Learning Path */}
+      {/* Simple Learning Path */}
       <LearningPath 
         completedLessons={completedLessons} 
         onLessonClick={handleLessonClick} 
